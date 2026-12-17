@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha de Skincare · DERMOÔH</title>
+<meta name="claude:search" content="Ficha de anamnese de skincare da consultoria de dermocosméticos DERMOÔH. A cliente responde clicando nas opções (tipo de pele, queixas, rotina, hábitos, orçamento) e gera um resumo para copiar e enviar à consultora. Parecido com um formulário de avaliação de pele ou questionário de consultoria de beleza.">
+<style>
+:root{--bg:#fbf6f3;--card:#fff;--ink:#3a2a2a;--mut:#7d6a6a;--acc:#b5544f;--acc2:#f3dedb;--line:#ead9d5;--ok:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1617;--card:#2a2021;--ink:#f3e8e6;--mut:#b9a5a3;--acc:#e08a84;--acc2:#4a2f2f;--line:#44353a;--ok:#1d1617}}
+:root[data-theme="dark"]{--bg:#1d1617;--card:#2a2021;--ink:#f3e8e6;--mut:#b9a5a3;--acc:#e08a84;--acc2:#4a2f2f;--line:#44353a;--ok:#1d1617}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;margin:8px 0 4px;letter-spacing:.5px}
+h1 b{color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 16px}
+.aviso{background:var(--acc2);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.bar div{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.bar span{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:0 0 12px;color:var(--acc)}
+.q{margin:0 0 18px}
+.q label.t{display:block;font-weight:600;margin-bottom:8px}
+.q small{color:var(--mut);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--ok)}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:70px;resize:vertical}
+.btn{background:var(--acc);color:var(--ok);border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;margin:4px 8px 4px 0}
+.btn.alt{background:var(--acc2);color:var(--ink)}
+#res{display:none}
+pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 inherit;font-family:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.hint{font-size:13px;color:var(--mut)}
+@media print{.bar,.btn,#form,.hint{display:none!important}#res{display:block!important}body{background:#fff;color:#000}pre{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>DERMO<b>OH</b></h1>
+<p class="sub">Ficha de skincare personalizada</p>
+<div class="aviso">Importante: a consultoria cosmética não substitui diagnóstico, prescrição ou acompanhamento médico. Em caso de dúvidas sobre a saúde da sua pele, procure um(a) dermatologista.</div>
+<div class="bar"><div><i id="pg"></i></div><span id="pt"></span></div>
+<div id="form"></div>
+<div style="margin-bottom:16px"><button class="btn" id="go">Gerar meu resumo</button></div>
+<div id="res" class="card">
+<h2>Seu resumo</h2>
+<pre id="out"></pre>
+<button class="btn" id="cp">Copiar resumo</button>
+<button class="btn alt" id="wa">Enviar por WhatsApp</button>
+<button class="btn alt" id="pr">Imprimir / PDF</button>
+<button class="btn alt" id="nv">Nova ficha (limpar)</button>
+<p class="hint" id="msg">Copie o resumo e envie para a DERMOÔH. Para salvar em PDF, use o botão Imprimir / PDF.</p>
+</div>
+</div>
+<script>
+var N="Nenhuma",U="Não utilizo";
+var S=[
+{t:"1. Conhecendo você",q:[
+["Qual é o seu nome?","t"],["Qual é a sua idade?","n"],["Qual é a sua cidade?","t"],["Como conheceu a DERMOÔH?","t"],
+["Você já possui uma rotina de skincare?","s",["Sim","Não","Mais ou menos"]]]},
+{t:"2. Conhecendo sua pele",q:[
+["Como você descreveria sua pele?","s",["Oleosa","Seca","Mista","Normal","Sensível","Não sei identificar"]],
+["Ao longo do dia, como sua pele costuma ficar?","s",["Muito brilhosa, principalmente na zona T","Brilhosa no rosto inteiro","Repuxando e ressecada","Normal, sem grandes alterações","Varia conforme o clima ou os produtos"]],
+["Você costuma apresentar alguma dessas características?","m",["Poros dilatados","Cravos","Espinhas","Vermelhidão","Descamação","Manchas","Sensibilidade","Linhas finas","Textura irregular","Nenhuma dessas"]],
+["Como sua pele reage quando você utiliza produtos novos?","m",["Não costuma apresentar reações","Fica vermelha","Arde ou pinica","Coça","Fica ressecada","Não sei dizer"]],
+["Você considera sua pele sensível?","s",["Sim","Não","Às vezes","Não sei"]]]},
+{t:"3. Quais são suas principais queixas?",q:[
+["O que você gostaria de melhorar na sua pele?","m",["Acne e espinhas","Manchas e marcas de acne","Melasma ou hiperpigmentação já identificada","Oleosidade excessiva","Poros aparentes","Ressecamento","Sensibilidade","Vermelhidão","Envelhecimento e linhas de expressão","Perda de viço e luminosidade","Textura irregular","Olheiras","Prevenção e manutenção da saúde da pele"]],
+["Se pudesse mudar apenas uma coisa na sua pele hoje, o que seria?","a"]]},
+{t:"4. Sua rotina atual de skincare",q:[
+["Quais produtos você utiliza atualmente?","m",["Sabonete facial","Hidratante","Protetor solar","Sérum","Esfoliante","Água micelar","Demaquilante","Produtos antiacne","Produtos antissinais","Não utilizo nenhum"]],
+["Quais marcas você costuma comprar?","t"],
+["Você sabe informar os nomes dos produtos que utiliza?","a"],
+["Quantas vezes por dia você cuida da pele?","s",["Uma vez","Duas vezes","Mais de duas vezes","Não tenho frequência definida"]],
+["Você utiliza protetor solar diariamente?","s",["Sim, todos os dias","Somente quando saio","Às vezes","Não utilizo"]],
+["O que você sente que falta na sua rotina atual?","a"]]},
+{t:"5. Saúde e segurança",q:[
+["Você possui alguma alergia ou sensibilidade conhecida a ingredientes ou cosméticos?","a"],
+["Já teve alguma reação desagradável com produtos de skincare? Qual?","a"],
+["Está realizando algum tratamento dermatológico atualmente?","s",["Sim","Não"]],
+["Utiliza algum produto prescrito por dermatologista?","s",["Sim","Não"]],
+["Já recebeu algum diagnóstico dermatológico que considere importante informar para a consultoria?","a"],
+["Está gestante ou amamentando? (opcional, importante para avaliar a segurança dos ingredientes)","t"],
+["Você está sob acompanhamento de dermatologista?","s",["Sim","Não","Pretendo procurar"]]]},
+{t:"6. Seus hábitos e estilo de vida",q:[
+["Como é sua exposição solar no dia a dia?","s",["Baixa, fico mais em ambientes fechados","Moderada, saio algumas vezes durante o dia","Alta, trabalho ou fico muito tempo ao ar livre"]],
+["Como você considera sua qualidade de sono?","s",["Boa","Regular","Ruim"]],
+["Você pratica atividade física?","a"],
+["Como você descreveria sua alimentação?","s",["Equilibrada","Tenho uma alimentação irregular","Preciso melhorar meus hábitos"]],
+["Você costuma usar maquiagem?","s",["Todos os dias","Algumas vezes na semana","Raramente","Nunca"]]]},
+{t:"7. Preferências e investimento",q:[
+["Quanto tempo você consegue dedicar à sua rotina de skincare?","s",["Até 5 minutos","De 5 a 10 minutos","Mais de 10 minutos"]],
+["Você prefere uma rotina:","s",["Básica e econômica","Intermediária","Completa e detalhada","Não tenho preferência"]],
+["Qual seria seu investimento mensal aproximado em dermocosméticos?","s",["Até R$ 100","De R$ 100 a R$ 200","De R$ 200 a R$ 350","De R$ 350 a R$ 500","Acima de R$ 500"]],
+["Você possui preferência por alguma marca?","t"],
+["Existe algum produto ou ingrediente que não gostaria de utilizar?","a"]]},
+{t:"8. Expectativas com a consultoria DERMOÔH",q:[
+["Qual é o seu principal objetivo ao procurar nossa consultoria?","m",["Começar uma rotina de skincare","Melhorar uma rotina que já tenho","Encontrar produtos adequados para minha pele","Aprender a utilizar os produtos corretamente","Entender quais ativos são interessantes para minhas necessidades","Economizar comprando produtos mais assertivos"]],
+["O que você espera receber da DERMOÔH?","a"],
+["Existe alguma dúvida sobre sua pele que gostaria de esclarecer?","a"],
+["Em quanto tempo você gostaria de perceber melhorias na aparência da pele?","t"],
+["Você gostaria de receber acompanhamento após a montagem da rotina?","s",["Sim","Não","Gostaria de conhecer como funciona"]]]}
+];
+var A={},total=0,form=document.getElementById("form");
+function excl(o){return o.indexOf(N)==0||o.indexOf(U)==0||o=="Não sei dizer"||o=="Não costuma apresentar reações"}
+function done(k){var v=A[k];return Array.isArray(v)?v.length>0:!!(v&&String(v).trim())}
+function prog(){var c=0;for(var k in A)if(done(k))c++;var p=Math.round(c/total*100);document.getElementById("pg").style.width=p+"%";document.getElementById("pt").textContent=c+" de "+total+" perguntas respondidas ("+p+"%)"}
+S.forEach(function(s,si){
+ var card=document.createElement("div");card.className="card";
+ var h=document.createElement("h2");h.textContent=s.t;card.appendChild(h);
+ s.q.forEach(function(q,qi){
+  total++;var k=si+"-"+qi,type=q[1];
+  var d=document.createElement("div");d.className="q";
+  var l=document.createElement("label");l.className="t";l.textContent=q[0];
+  if(type=="m"){var sm=document.createElement("small");sm.textContent=" (pode marcar mais de uma)";l.appendChild(sm)}
+  d.appendChild(l);
+  if(type=="s"||type=="m"){
+   var w=document.createElement("div");w.className="chips";
+   A[k]=type=="m"?[]:"";
+   q[2].forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;
+    b.onclick=function(){
+     if(type=="s"){A[k]=A[k]==o?"":o}
+     else{var a=A[k],i=a.indexOf(o);
+      if(i>-1)a.splice(i,1);
+      else{if(excl(o))a.length=0;else a=A[k]=a.filter(function(x){return !excl(x)});a.push(o)}}
+     [].forEach.call(w.children,function(c){var on=type=="s"?A[k]==c.textContent:A[k].indexOf(c.textContent)>-1;c.className="chip"+(on?" on":"")});
+     prog()};
+    w.appendChild(b)});
+   d.appendChild(w);
+  }else{
+   var i=document.createElement(type=="a"?"textarea":"input");
+   if(type!="a")i.type=type=="n"?"number":"text";
+   if(type=="n")i.min=0;
+   A[k]="";
+   i.oninput=function(){A[k]=i.value;prog()};
+   i.setAttribute("aria-label",q[0]);d.appendChild(i);
+  }
+  card.appendChild(d);
+ });
+ form.appendChild(card);
+});
+prog();
+function summary(){
+ var t="FICHA DE SKINCARE · DERMOÔH\n(A consultoria cosmética não substitui diagnóstico, prescrição ou acompanhamento médico.)\n";
+ S.forEach(function(s,si){
+  t+="\n== "+s.t.toUpperCase()+" ==\n";
+  s.q.forEach(function(q,qi){
+   var v=A[si+"-"+qi];v=Array.isArray(v)?v.join(", "):String(v||"").trim();
+   t+="• "+q[0].replace(/ \(opcional.*\)/,"")+"\n   → "+(v||"—")+"\n"});
+ });
+ return t}
+var res=document.getElementById("res"),out=document.getElementById("out"),msg=document.getElementById("msg");
+document.getElementById("go").onclick=function(){out.textContent=summary();res.style.display="block";res.scrollIntoView({behavior:"smooth"})};
+document.getElementById("cp").onclick=function(){
+ var t=out.textContent;
+ function fb(){try{var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();var ok=document.execCommand("copy");document.body.removeChild(x);msg.textContent=ok?"Resumo copiado! Agora é só enviar para a DERMOÔH.":"Não foi possível copiar. Selecione o texto e copie manualmente."}catch(e){msg.textContent="Não foi possível copiar. Selecione o texto e copie manualmente."}}
+ try{navigator.clipboard.writeText(t).then(function(){msg.textContent="Resumo copiado! Agora é só enviar para a DERMOÔH."},fb)}catch(e){fb()}};
+document.getElementById("wa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(out.textContent),"_blank")};
+document.getElementById("pr").onclick=function(){window.print()};
+document.getElementById("nv").onclick=function(){
+ if(!out.dataset.c){out.dataset.c=1;this.textContent="Clique de novo para confirmar";return}
+ location.reload()};
+</script>
+</body>
+</html>

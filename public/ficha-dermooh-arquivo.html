@@ -1,0 +1,570 @@
+<!doctype html>
+<!--
+  =============================================================================
+  BLOCO DE HTML PERSONALIZADO — FICHA DE SKINCARE DERMOÔH
+  Origem esperada: file:///C:/Users/isabe/Downloads/ficha-dermooh-arquivo.html
+
+  COMO COLOCAR A SUA FICHA PRONTA AQUI:
+  Apague todo o conteúdo deste arquivo e cole diretamente o código completo do
+  seu arquivo "file:///C:/Users/isabe/Downloads/ficha-dermooh-arquivo.html".
+  O site DERMOÔH já limita a largura a 720px, centraliza o bloco e ajusta a
+  altura automaticamente para não exibir barra de rolagem interna.
+  =============================================================================
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ficha de skincare — DERMOÔH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --roxo: #7550d8;
+        --roxo-escuro: #5e3bc0;
+        --lavanda-suave: #f3efff;
+        --borda: #ddd5fa;
+        --azul: #3155d9;
+        --lima: #c7ed70;
+        --lima-hover: #b6df58;
+        --branco-frio: #f7f5ff;
+        --tinta: #1e1438;
+        --tinta-suave: #4c4268;
+        --tinta-sutil: #645a80;
+        --erro: #b42318;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: var(--tinta);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      .wrap {
+        padding: 28px 24px 32px;
+      }
+
+      @media (min-width: 600px) {
+        .wrap {
+          padding: 36px 40px 40px;
+        }
+      }
+
+      .editor-note {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--tinta-sutil);
+        padding-bottom: 18px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      .editor-note strong {
+        color: var(--azul);
+        font-weight: 600;
+      }
+
+      .form-title {
+        margin: 0;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        color: var(--roxo);
+        letter-spacing: -0.02em;
+      }
+
+      .form-subtitle {
+        margin: 8px 0 0;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--tinta-suave);
+      }
+
+      form {
+        margin-top: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 560px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      label,
+      legend {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--tinta);
+        padding: 0;
+      }
+
+      .hint {
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--tinta-sutil);
+      }
+
+      input[type='text'],
+      input[type='email'],
+      input[type='tel'],
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 14.5px;
+        color: var(--tinta);
+        background: var(--branco-frio);
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 12px 14px;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--azul);
+        outline-offset: 2px;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--roxo);
+        background: #ffffff;
+      }
+
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+
+      .options-grid {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+        gap: 10px;
+      }
+
+      .check-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        background: #ffffff;
+        font-size: 13.5px;
+        font-weight: 400;
+        color: var(--tinta);
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .check-card:hover {
+        border-color: var(--roxo);
+        background: var(--branco-frio);
+      }
+
+      .check-card input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--roxo);
+        margin: 0;
+        flex-shrink: 0;
+      }
+
+      .consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.55;
+        color: var(--tinta-suave);
+        cursor: pointer;
+      }
+
+      .consent input {
+        width: 17px;
+        height: 17px;
+        margin: 2px 0 0;
+        accent-color: var(--roxo);
+        flex-shrink: 0;
+      }
+
+      .error-msg {
+        margin: 0;
+        font-size: 13px;
+        color: var(--erro);
+        font-weight: 600;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 6px;
+      }
+
+      .btn-primary {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        background: var(--lima);
+        color: var(--tinta);
+        font: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        min-height: 46px;
+        padding: 12px 26px;
+        cursor: pointer;
+        transition: background-color 150ms ease, transform 150ms ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--lima-hover);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.985);
+      }
+
+      .btn-secondary {
+        appearance: none;
+        border: 1px solid var(--borda);
+        border-radius: 999px;
+        background: #ffffff;
+        color: var(--tinta);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        min-height: 44px;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: border-color 150ms ease, color 150ms ease;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--roxo);
+        color: var(--roxo);
+      }
+
+      .summary-box {
+        margin-top: 24px;
+        padding: 22px;
+        border-radius: 18px;
+        border: 1px solid var(--borda);
+        background: var(--branco-frio);
+      }
+
+      .summary-box h4 {
+        margin: 0;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.2rem;
+        color: var(--roxo);
+      }
+
+      .summary-box p {
+        margin: 8px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--tinta-suave);
+      }
+
+      .summary-text {
+        margin: 16px 0;
+        padding: 14px 16px;
+        background: #ffffff;
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        font-size: 13.5px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        color: var(--tinta);
+      }
+
+      .summary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .copy-feedback {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--azul);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="editor-note">
+        <strong>Espaço reservado para sua ficha HTML:</strong> este é um modelo provisório para
+        visualização. Substitua o conteúdo de <strong>public/ficha-dermooh-arquivo.html</strong>
+        pelo arquivo <em>ficha-dermooh-arquivo.html</em> quando quiser publicar a sua versão pronta.
+      </p>
+
+      <h3 class="form-title">Ficha inicial de skincare</h3>
+      <p class="form-subtitle">
+        Preencha os campos abaixo para organizar um resumo inicial do seu perfil cosmético.
+      </p>
+
+      <form id="ficha-form" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="nome">Nome completo *</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" />
+          </div>
+          <div class="field">
+            <label for="contato">WhatsApp ou e-mail *</label>
+            <input
+              id="contato"
+              name="contato"
+              type="text"
+              autocomplete="tel"
+              required
+              placeholder="(00) 00000-0000 ou e-mail"
+            />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="pele">Como sente sua pele na maior parte do dia? *</label>
+            <select id="pele" name="pele" required>
+              <option value="">Selecione uma opção</option>
+              <option value="Oleosa">Oleosa</option>
+              <option value="Mista">Mista</option>
+              <option value="Seca ou ressecada">Seca ou ressecada</option>
+              <option value="Equilibrada">Equilibrada</option>
+              <option value="Sensível">Sensível</option>
+              <option value="Não tenho certeza">Não tenho certeza</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="momento">Momento atual da rotina</label>
+            <select id="momento" name="momento">
+              <option value="Quero começar do zero">Quero começar do zero</option>
+              <option value="Já tenho rotina e quero melhorar">Já tenho rotina e quero melhorar</option>
+              <option value="Quero entender melhor o que usar">Quero entender melhor o que usar</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Principais temas de orientação cosmética</legend>
+          <div class="options-grid">
+            <label class="check-card"><input type="checkbox" name="temas" value="Acne" />Acne</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Manchas" />Manchas</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Oleosidade" />Oleosidade</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Ressecamento" />Ressecamento</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Sensibilidade" />Sensibilidade</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Sinais de envelhecimento" />Sinais de envelhecimento</label>
+            <label class="check-card"><input type="checkbox" name="temas" value="Falta de viço" />Falta de viço</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="rotina">
+            O que você usa hoje?
+            <span class="hint">(opcional — liste sabonete, hidratante, protetor solar ou outros)</span>
+          </label>
+          <textarea
+            id="rotina"
+            name="rotina"
+            placeholder="Conte rapidamente os produtos que já faz uso ou se ainda não utiliza nenhum."
+          ></textarea>
+        </div>
+
+        <label class="consent">
+          <input id="lgpd" type="checkbox" required />
+          <span>
+            Concordo com o uso destas informações exclusivamente para fins de orientação cosmética na
+            DERMOÔH e compreendo que a consultoria cosmética não substitui diagnóstico, prescrição
+            ou acompanhamento médico.
+          </span>
+        </label>
+
+        <p id="form-error" class="error-msg" role="alert" hidden></p>
+
+        <div class="actions">
+          <span class="hint">Campos marcados com * são obrigatórios.</span>
+          <button type="submit" class="btn-primary">Gerar resumo da ficha</button>
+        </div>
+      </form>
+
+      <div id="summary-box" class="summary-box" hidden aria-live="polite">
+        <h4>Resumo da ficha pronto</h4>
+        <p>
+          Este modelo provisório apenas organiza suas respostas localmente no navegador. Copie o
+          texto abaixo para enviar nos canais de contato, ou substitua este arquivo pela sua ficha
+          HTML definitiva.
+        </p>
+        <div id="summary-text" class="summary-text"></div>
+        <div class="summary-actions">
+          <button type="button" id="copy-btn" class="btn-primary">Copiar resumo</button>
+          <button type="button" id="edit-btn" class="btn-secondary">Editar respostas</button>
+          <span id="copy-feedback" class="copy-feedback" hidden>Resumo copiado.</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const form = document.getElementById('ficha-form');
+        const errorEl = document.getElementById('form-error');
+        const summaryBox = document.getElementById('summary-box');
+        const summaryText = document.getElementById('summary-text');
+        const copyBtn = document.getElementById('copy-btn');
+        const editBtn = document.getElementById('edit-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        function notifyHeight() {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              { type: 'dermooh-ficha-height', height: document.body.scrollHeight },
+              window.location.origin
+            );
+          }
+        }
+
+        function showError(message) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+          notifyHeight();
+        }
+
+        function clearError() {
+          errorEl.textContent = '';
+          errorEl.hidden = true;
+          notifyHeight();
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          clearError();
+
+          const nome = document.getElementById('nome').value.trim();
+          const contato = document.getElementById('contato').value.trim();
+          const pele = document.getElementById('pele').value.trim();
+          const momento = document.getElementById('momento').value.trim();
+          const rotina = document.getElementById('rotina').value.trim();
+          const lgpd = document.getElementById('lgpd').checked;
+          const temas = Array.from(form.querySelectorAll('input[name="temas"]:checked')).map(
+            function (el) {
+              return el.value;
+            }
+          );
+
+          if (!nome || !contato || !pele) {
+            showError('Por favor, preencha nome, contato e como sente sua pele hoje.');
+            return;
+          }
+
+          if (!lgpd) {
+            showError('Para continuar, marque a caixa de concordância com a privacidade e o aviso legal.');
+            return;
+          }
+
+          const lines = [
+            'Ficha inicial — DERMOÔH',
+            'Nome: ' + nome,
+            'Contato: ' + contato,
+            'Percepção da pele: ' + pele,
+            'Momento da rotina: ' + momento,
+            'Temas de orientação cosmética: ' + (temas.length ? temas.join(', ') : 'Não selecionado'),
+            'Rotina atual: ' + (rotina || 'Não informado'),
+          ];
+
+          summaryText.textContent = lines.join('\n');
+          form.hidden = true;
+          summaryBox.hidden = false;
+          copyFeedback.hidden = true;
+          notifyHeight();
+        });
+
+        copyBtn.addEventListener('click', function () {
+          const text = summaryText.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                copyFeedback.textContent = 'Resumo copiado.';
+                copyFeedback.hidden = false;
+                notifyHeight();
+              })
+              .catch(function () {
+                copyFeedback.textContent = 'Selecione e copie o texto acima manualmente.';
+                copyFeedback.hidden = false;
+                notifyHeight();
+              });
+          } else {
+            copyFeedback.textContent = 'Selecione e copie o texto acima manualmente.';
+            copyFeedback.hidden = false;
+            notifyHeight();
+          }
+        });
+
+        editBtn.addEventListener('click', function () {
+          summaryBox.hidden = true;
+          form.hidden = false;
+          copyFeedback.hidden = true;
+          notifyHeight();
+        });
+
+        window.addEventListener('load', notifyHeight);
+        window.addEventListener('resize', notifyHeight);
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(notifyHeight).observe(document.body);
+        }
+      })();
+    </script>
+  </body>
+</html>

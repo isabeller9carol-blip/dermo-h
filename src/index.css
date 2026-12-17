@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta oficial DERMOÔH */
+  --color-roxo: #7550D8;
+  --color-roxo-medio: #5E3BC0;
+  --color-roxo-escuro: #3D2185;
+  --color-lavanda: #A99AFF;
+  --color-lavanda-suave: #ECE7FF;
+  --color-lavanda-borda: #DDD5FA;
+  --color-azul: #3155D9;
+  --color-azul-escuro: #2442B3;
+  --color-lima: #C7ED70;
+  --color-lima-hover: #B6DF58;
+  --color-branco-frio: #F7F5FF;
+
+  /* Tons neutros frios de alta legibilidade */
+  --color-tinta: #1E1438;
+  --color-tinta-suave: #4C4268;
+  --color-tinta-sutil: #645A80;
+
+  /* Tipografia */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-branco-frio);
+    color: var(--color-tinta);
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 40, "WONK" 0;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+}
+
+/* Transição suave para accordion sem animar altura bruta */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] .accordion-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Iframe da ficha sem rolagem interna */
+.ficha-iframe {
+  width: 100%;
+  min-height: 520px;
+  border: 0;
+  display: block;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

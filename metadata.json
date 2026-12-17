@@ -1,0 +1,6 @@
+{
+  "name": "DERMOÔH — Consultoria de Dermocosméticos",
+  "description": "Consultoria de dermocosméticos e montagem de rotinas de skincare personalizadas com ciência acessível, cuidado e orientação individual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
