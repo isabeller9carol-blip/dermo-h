@@ -1,4 +1,3 @@
-<!doctype html>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -55,7 +54,7 @@ pre{white-space:pre-wrap;word-wrap:break-word;font:14px/1.55 inherit;font-family
 <button class="btn alt" id="wa">Enviar por WhatsApp</button>
 <button class="btn alt" id="pr">Imprimir / PDF</button>
 <button class="btn alt" id="nv">Nova ficha (limpar)</button>
-<p class="hint" id="msg">Copie o resumo e envie para a DERMOÔH. Para salvar em PDF, use o botão Imprimir / PDF.</p>
+<p class="hint" id="msg">Copie o resumo e envie para a DERMOÔH. Para salvar em PDF, use Exportar → PDF na página do artefato.</p>
 </div>
 </div>
 <script>
@@ -163,7 +162,7 @@ document.getElementById("cp").onclick=function(){
  function fb(){try{var x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();var ok=document.execCommand("copy");document.body.removeChild(x);msg.textContent=ok?"Resumo copiado! Agora é só enviar para a DERMOÔH.":"Não foi possível copiar. Selecione o texto e copie manualmente."}catch(e){msg.textContent="Não foi possível copiar. Selecione o texto e copie manualmente."}}
  try{navigator.clipboard.writeText(t).then(function(){msg.textContent="Resumo copiado! Agora é só enviar para a DERMOÔH."},fb)}catch(e){fb()}};
 document.getElementById("wa").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(out.textContent),"_blank")};
-document.getElementById("pr").onclick=function(){window.print()};
+document.getElementById("pr").onclick=function(){msg.textContent="Para salvar em PDF, use Exportar → PDF na página do artefato."};
 document.getElementById("nv").onclick=function(){
  if(!out.dataset.c){out.dataset.c=1;this.textContent="Clique de novo para confirmar";return}
  location.reload()};
