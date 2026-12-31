@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha Rápida | DERMOÔH</title>
+<meta name="claude:search" content="Ficha de skincare da consultoria DERMOÔH. A pessoa toca nas queixas e objetivos, escreve sua dúvida e envia as respostas por WhatsApp ou copia o texto.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f5;--card:#fff;--ink:#17322f;--soft:#526b67;--line:#c5d5d1;--acc:#0f6b5f;--on:#fff;--tint:#dcefe9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10201e;--card:#172b28;--ink:#e8f2ef;--soft:#a3bcb7;--line:#34504b;--acc:#7fd1bd;--on:#0d2420;--tint:#20443d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10201e;--card:#172b28;--ink:#e8f2ef;--soft:#a3bcb7;--line:#34504b;--acc:#7fd1bd;--on:#0d2420;--tint:#20443d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:28px 18px 40px}
+h1,h2,legend{font-family:Fraunces,Georgia,serif;font-weight:500}
+h1{font-size:2.3rem;line-height:1.1;margin:18px 0 10px}
+h2{font-size:1.4rem}
+.marca{font-weight:600;color:var(--acc);letter-spacing:.04em}
+p{color:var(--soft)}
+fieldset{border:0;padding:0;margin:32px 0 0;min-width:0}
+legend{font-size:1.25rem;line-height:1.3;padding:0}
+small{display:block;color:var(--soft);margin:4px 0 12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.ops label{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:11px 16px;cursor:pointer}
+.ops label:has(:checked){background:var(--tint);border-color:var(--acc);font-weight:600}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:18px;height:18px;flex:none;margin:0}
+.campo{display:block;margin-top:14px;font-weight:600}
+input[type=text],textarea{width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px}
+textarea{min-height:100px}
+button{font:inherit;font-weight:600;border-radius:28px;padding:13px 20px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+button.p{background:var(--acc);color:var(--on)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fim{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}
+#aviso{font-weight:600;color:var(--ink)}
+:root{--bg:#fff;--card:#fff;--ink:#22103a;--soft:#5d5070;--line:#ddd0ee;--acc:#8000d0;--on:#fff;--tint:#f3e6fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140a22;--card:#1f1233;--ink:#f4eefc;--soft:#c3b5d8;--line:#47305f;--acc:#c77dff;--on:#1a0830;--tint:#35194f}}
+:root[data-theme="dark"]{--bg:#140a22;--card:#1f1233;--ink:#f4eefc;--soft:#c3b5d8;--line:#47305f;--acc:#c77dff;--on:#1a0830;--tint:#35194f}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:10px 0;font-weight:600}
+.trilho{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+#barra{height:100%;width:0;background:linear-gradient(90deg,#8000d0,#a000f0,#0080f0,#d0f020);transition:width .35s}
+.marca{display:inline-block;background:linear-gradient(100deg,#8000d0,#a000f0 55%,#0080f0);color:#fff;padding:8px 18px;border-radius:30px;border-bottom:4px solid #d0f020}
+#f fieldset{--c:#8000d0;--t:#fff;border:2px solid var(--c);border-radius:18px;padding:0 14px 16px;overflow:hidden}
+#f legend{float:left;width:calc(100% + 28px);margin:0 -14px 12px;padding:14px;background:var(--c);color:var(--t)}
+#f legend+*{clear:both}
+#perguntas fieldset:nth-child(2){--c:#0080f0;--t:#04122b}
+#perguntas fieldset:nth-child(3){--c:#a000f0}
+#perguntas fieldset:nth-child(4){--c:#d0f020;--t:#22103a}
+#f>fieldset:nth-of-type(2){--c:#0080f0;--t:#04122b}
+.ops label{transition:transform .15s,background .2s}
+.ops label:hover{transform:translateY(-2px);border-color:var(--c)}
+.ops label:has(:checked){background:var(--c);color:var(--t);border-color:var(--c);animation:pop .25s}
+.ops label:has(:checked) input{accent-color:#22103a}
+#perguntas2 fieldset:nth-child(1),#f #f10{--c:#a000f0}
+#perguntas2 fieldset:nth-child(2){--c:#0080f0;--t:#04122b}
+#perguntas2 fieldset:nth-child(4){--c:#d0f020;--t:#22103a}
+@keyframes pop{50%{transform:scale(1.04)}}
+button.p{background:linear-gradient(100deg,#8000d0,#a000f0);border:0;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="marca">DERMOÔH Dermocosméticos</div>
+<h1>Conheça sua pele</h1>
+<p>Uma conversa rápida para entender o que você procura. Leva poucos minutos e me ajuda a mostrar como a consultoria DERMOÔH pode ajudar você a cuidar da sua pele.</p>
+<div class="topo"><span id="prog">0 de 5 perguntas respondidas</span><div class="trilho"><div id="barra"></div></div></div>
+<form id="f">
+<fieldset><legend>Seus dados</legend>
+<label class="campo">Nome<input type="text" id="nome" autocomplete="name"></label>
+<label class="campo">WhatsApp ou Instagram<input type="text" id="contato"></label>
+</fieldset>
+<div id="perguntas"></div>
+<fieldset><legend>5. Se pudesse tirar uma dúvida sobre sua pele agora, qual seria?</legend>
+<textarea id="duvida" aria-label="Sua dúvida"></textarea></fieldset>
+<div class="fim">
+<h2>Quer dar o próximo passo?</h2>
+<p>A consultoria DERMOÔH ajuda você a compreender melhor sua pele e organizar uma rotina de cuidados personalizada, prática e alinhada ao seu orçamento.</p>
+<div class="acoes">
+<button type="button" class="p" id="zap">Enviar pelo WhatsApp</button>
+<button type="button" id="copiar">Copiar respostas</button>
+<button type="button" id="limpar">Limpar ficha</button>
+</div>
+<p id="aviso" role="status"></p>
+<textarea id="saida" hidden readonly aria-label="Suas respostas"></textarea>
+<p>Obrigada pela confiança! Cada pele tem sua história, suas necessidades e sua realidade. A proposta da DERMOÔH é ajudar você a entender melhor sua pele e construir uma rotina possível, consciente e descomplicada. Se fizer sentido para você, vou entrar em contato para explicar como funciona a consultoria.</p>
+<p><small>O preenchimento desta ficha não representa diagnóstico dermatológico nem compromisso de compra. As informações desta ficha serão utilizadas para compreender suas necessidades e orientar a consultoria. A avaliação não substitui diagnóstico, prescrição ou acompanhamento médico dermatológico. Em caso de sintomas persistentes, alergias ou condições de pele, procure um dermatologista.</small></p>
+</div>
+</form>
+</main>
+<script>
+const NUMERO = "5511991643822"; // seu WhatsApp com DDI e DDD, só números
+const Q = [
+["O que mais incomoda você na sua pele hoje?",true,["Acne e cravos","Oleosidade","Manchas","Ressecamento","Sensibilidade ou vermelhidão","Poros e textura","Linhas e sinais do envelhecimento","Falta de viço","Ainda não sei identificar"]],
+["Qual é seu maior objetivo ao cuidar da pele?",false,["Montar uma rotina do zero","Controlar acne e oleosidade","Cuidar de manchas","Hidratar e melhorar a textura","Prevenir sinais do envelhecimento","Aprender a escolher produtos","Ter uma rotina simples e econômica"]],
+["Como está sua rotina de skincare atualmente?",false,["Ainda não tenho uma rotina","Uso apenas sabonete e protetor solar","Tenho alguns produtos, mas não sei combinar","Já tenho uma rotina, mas quero melhorar","Uso vários produtos e tenho dúvidas"]],
+["O que mais dificulta manter os cuidados com a pele?",true,["Não sei quais produtos escolher","Tenho medo de irritar ou piorar a pele","Os produtos parecem muito caros","Não sei a ordem correta de uso","Falta de tempo ou constância","Não vejo os resultados que gostaria","Não tenho dificuldades específicas"]]
+];
+const EXCLUSIVAS = ["Ainda não sei identificar","Não tenho dificuldades específicas"];
+const $ = id => document.getElementById(id);
+const E = ["🔴 ✨ 🟤 🏜️ 🌡️ 🔍 ⏳ 🌥️ 🤔","🌱 🎯 🌗 💧 🛡️ 📚 💰","🚀 🧼 🧩 📈 🧴","❓ 😟 💸 🔢 ⏰ 📉 ✅","😴 🥱 💧 🚱 🏃‍♀️ 🥗 ⏱️ ☀️","🪙 💵 💶 💳 💎 🤔","🏷️ ⚖️ ⭐ 🏥 🤷‍♀️","📚 ✅ 🧪 🧴 💰 🤝 🔁"];
+const ICONES = {}; Q.forEach(([,,o],i)=>{const e=E[i].split(" ");o.forEach((x,j)=>ICONES[x]=e[j]);});
+function progresso(){
+  const n=Q.filter((q,i)=>document.querySelector(`[name=q${i}]:checked`)).length+($("duvida").value.trim()?1:0);
+  $("prog").textContent=n===5?"Tudo respondido! Agora é só enviar 💜":`${n} de 5 perguntas respondidas`;
+  $("barra").style.width=n*20+"%";
+}
+const CAMPOS = Q.map(([t,m,o],i)=>`<fieldset><legend>${i<4?i+1:i+2}. ${t}</legend><small>${m?"Pode marcar mais de uma":"Escolha uma opção"}</small><div class="ops">${o.map(x=>`<label><input type="${m?"checkbox":"radio"}" name="q${i}" value="${x}"><span aria-hidden="true">${ICONES[x]}</span>${x}</label>`).join("")}</div></fieldset>`);
+$("perguntas").innerHTML=CAMPOS.slice(0,4).join("");
+$("perguntas").addEventListener("change",e=>{
+  const c=e.target; if(c.type!=="checkbox"||!c.checked) return;
+  document.querySelectorAll(`[name=${c.name}]`).forEach(o=>{ if(o!==c && (EXCLUSIVAS.includes(c.value)||EXCLUSIVAS.includes(o.value))) o.checked=false; });
+});
+function texto(){
+  const R = Q.map(([t],i)=>`*${i<4?i+1:i+2}. ${t}*\n${[...document.querySelectorAll(`[name=q${i}]:checked`)].map(c=>"• "+c.value).join("\n")||"(sem resposta)"}`);
+  const r=R;
+  return `*Ficha DERMOÔH*\nNome: ${$("nome").value.trim()}\nContato: ${$("contato").value.trim()}\n\n${r.join("\n\n")}\n\n*5. Dúvida*\n${$("duvida").value.trim()||"(sem resposta)"}`;
+}
+function ok(){
+  if($("nome").value.trim() && $("contato").value.trim()) return true;
+  $("aviso").textContent="Preencha seu nome e contato no início da ficha."; $("nome").value.trim()?$("contato").focus():$("nome").focus(); return false;
+}
+function mostrar(msg){ $("saida").value=texto(); $("saida").hidden=false; $("aviso").textContent=msg; }
+$("zap").onclick=()=>{ if(!ok())return; window.open(`https://wa.me/${NUMERO}?text=${encodeURIComponent(texto())}`,"_blank","noopener"); mostrar("Toque em enviar no WhatsApp. Se ele não abriu, copie o texto abaixo."); };
+$("copiar").onclick=async()=>{ if(!ok())return; mostrar("");
+  try{ await navigator.clipboard.writeText($("saida").value); $("aviso").textContent="Respostas copiadas."; }
+  catch(e){ $("saida").select(); $("aviso").textContent="Selecione e copie o texto abaixo."; } };
+$("limpar").onclick=()=>{ $("f").reset(); $("saida").hidden=true; $("aviso").textContent="Ficha limpa."; };
+$("f").onsubmit=e=>e.preventDefault();
+$("f").addEventListener("input",progresso);
+$("f").addEventListener("change",progresso);
+$("f").addEventListener("reset",()=>setTimeout(progresso));
+</script>
+</body>
+</html>
