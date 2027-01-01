@@ -1,16 +1,7 @@
+
 /**
  * ============================================================================
  * CONFIGURAÇÃO CENTRAL DA DERMOÔH
- * ============================================================================
- * Para personalizar o site, edite os valores marcados com "[COLOCAR AQUI]".
- *
- * - Foto da consultora: salve sua imagem na pasta /public/assets/ (por exemplo,
- *   /public/assets/consultora.jpg) e preencha `photoUrl: '/assets/consultora.jpg'`.
- * - WhatsApp: preencha `whatsappDisplay` como deseja exibir e `whatsappDigits`
- *   apenas com números, incluindo código do país (55) e DDD. Ex.: '5511999999999'.
- * - Instagram: preencha `instagramHandle` sem o "@". Ex.: 'dermooh.skincare'.
- * - Ficha HTML: substitua o conteúdo de /public/ficha-dermooh-arquivo.html pelo
- *   arquivo file:///C:/Users/isabe/Downloads/ficha-dermooh-arquivo.html.
  * ============================================================================
  */
 
@@ -23,13 +14,12 @@ export const SITE_CONFIG = {
   brand: {
     name: 'DERMOÔH',
     tagline: 'Cuidado inteligente para a sua pele',
-    logoUrl: '/assets/aistudio/Logo_dermocosm_tico_colorido_e_moderno__1__83639997.png',
+    logoUrl: `${import.meta.env.BASE_URL}assets/aistudio/Logo_dermocosm_tico_colorido_e_moderno__1__83639997.png`,
     logoAlt: 'Logotipo oficial da DERMOÔH Dermocosméticos — cuidado inteligente para a sua pele',
     year: 2026,
   },
   consultant: {
-    /** Deixe vazio ('') para exibir o espaço reservado com [COLOCAR AQUI]. */
-    photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_20.18.27_a214203d.jpeg',
+    photoUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-12-16_at_20.18.27_a214203d.jpeg`,
     photoAlt: 'Retrato de Isabelle, dermoconsultora de beleza da DERMOÔH',
     name: 'Isabelle',
     role: 'Dermoconsultora de beleza',
@@ -61,15 +51,11 @@ export const SITE_CONFIG = {
     ],
   },
   contact: {
-    /** Exibição do número na página. Ex.: '(11) 99999-9999' */
     whatsappDisplay: '(11) 99164-3822',
-    /** Apenas dígitos com 55 + DDD. Ex.: '5511999999999'. Mantenha '[COLOCAR AQUI]' enquanto não definir. */
     whatsappDigits: '5511991643822',
-    /** Link direto do WhatsApp (quando preenchido, tem prioridade sobre whatsappDigits). */
     whatsappUrl: 'https://wa.me/5511991643822?s=p',
     whatsappMessage:
       'Olá! Vim pelo site da DERMOÔH e gostaria de saber mais sobre a consultoria de dermocosméticos.',
-    /** Perfis do Instagram (usuário sem "@" e link direto opcional). */
     instagramHandles: [
       {
         handle: 'isaadermo',
@@ -80,9 +66,7 @@ export const SITE_CONFIG = {
         url: 'https://www.instagram.com/dermoooh?dmpr=MTB6eHB3czRyMGs4ZA%3D%3D&utm_source=qr',
       },
     ],
-    /** E-mail para contato e solicitações LGPD */
     email: '[COLOCAR AQUI]',
-    /** Dias e horários de atendimento */
     hours: 'Das 8:00 às 20:00, de segunda a sexta',
   },
   privacy: {
@@ -91,10 +75,8 @@ export const SITE_CONFIG = {
     lastUpdated: '[COLOCAR AQUI — mês/ano]',
   },
   ficha: {
-    /** Caminho do arquivo HTML incorporado (dentro da pasta /public). */
-    embedSrc: '/assets/aistudio/ficha-dermooh-arquivo__1__5bbd87a0.html',
+    embedSrc: `${import.meta.env.BASE_URL}assets/aistudio/ficha-dermooh-arquivo__1__5bbd87a0.html`,
     sourceCommentPath: 'file:///C:/Users/isabe/Downloads/ficha-dermooh-arquivo.html',
-    /** Prazo exibido na seção de benefícios. */
     turnaroundAndPriceNote: 'até 1 dia.',
   },
 } as const;
